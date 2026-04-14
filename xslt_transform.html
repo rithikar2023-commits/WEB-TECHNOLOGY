@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Information System - XSL Transformation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div id="result"></div>
+
+    <script>
+        Promise.all([
+            fetch('employees.xml').then(r => r.text()),
+            fetch('employees.xsl').then(r => r.text())
+        ]).then(([xmlText, xslText]) => {
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+            const xslDoc = parser.parseFromString(xslText, 'text/xml');
+
+            const xsltProcessor = new XSLTProcessor();
+            xsltProcessor.importStylesheet(xslDoc);
+
+            const resultDoc = xsltProcessor.transformToFragment(xmlDoc, document);
+            document.getElementById('result').appendChild(resultDoc);
+        }).catch(err => {
+            document.getElementById('result').innerHTML =
+                '<p style="text-align:center;color:red;">Error: ' + err.message + '</p>' +
+                '<p style="text-align:center;">Run: python -m http.server 8080</p>' +
+                '<p style="text-align:center;">Then open: http://localhost:8080/xslt_transform.html</p>';
+        });
+    </script>
+</body>
+</html>

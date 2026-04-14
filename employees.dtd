@@ -1,0 +1,19 @@
+<!-- DTD for Employee Information System -->
+
+<!ELEMENT employees (employee+)>
+<!ELEMENT employee (emp_id, name, department, designation, salary, email, phone)>
+<!ATTLIST employee status CDATA "active">
+
+<!ELEMENT emp_id (#PCDATA)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT department (#PCDATA)>
+<!ELEMENT designation (#PCDATA)>
+<!ELEMENT salary (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT phone (#PCDATA)>
+
+<!-- Validation rules -->
+<!ATTLIST emp_id ID #REQUIRED>
+<!ATTLIST salary CDATA #REQUIRED>
+<!ATTLIST email CDATA #IMPLIED>
+<!ATTLIST phone CDATA #IMPLIED>

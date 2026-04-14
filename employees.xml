@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="employees.xsl"?>
+
+<!DOCTYPE employees SYSTEM "employees.dtd">
+
+<employees>
+    <employee status="active">
+        <emp_id>E001</emp_id>
+        <name>Rithika R</name>
+        <department>Software Engineering</department>
+        <designation>Senior Developer</designation>
+        <salary>150000</salary>
+        <email>rithika@company.com</email>
+        <phone>9876543210</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E002</emp_id>
+        <name>Arun Kumar</name>
+        <department>Data Science</department>
+        <designation>Data Analyst</designation>
+        <salary>85000</salary>
+        <email>arun@company.com</email>
+        <phone>9876543211</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E003</emp_id>
+        <name>Priya Sharma</name>
+        <department>Marketing</department>
+        <designation>Marketing Manager</designation>
+        <salary>120000</salary>
+        <email>priya@company.com</email>
+        <phone>9876543212</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E004</emp_id>
+        <name>Vikram Singh</name>
+        <department>Finance</department>
+        <designation>Financial Analyst</designation>
+        <salary>75000</salary>
+        <email>vikram@company.com</email>
+        <phone>9876543213</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E005</emp_id>
+        <name>Ananya Patel</name>
+        <department>Software Engineering</department>
+        <designation>Tech Lead</designation>
+        <salary>200000</salary>
+        <email>ananya@company.com</email>
+        <phone>9876543214</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E006</emp_id>
+        <name>Rajesh Nair</name>
+        <department>Human Resources</department>
+        <designation>HR Manager</designation>
+        <salary>95000</salary>
+        <email>rajesh@company.com</email>
+        <phone>9876543215</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E007</emp_id>
+        <name>Meera Devi</name>
+        <department>Software Engineering</department>
+        <designation>Junior Developer</designation>
+        <salary>45000</salary>
+        <email>meera@company.com</email>
+        <phone>9876543216</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E008</emp_id>
+        <name>Suresh Babu</name>
+        <department>Operations</department>
+        <designation>Operations Manager</designation>
+        <salary>110000</salary>
+        <email>suresh@company.com</email>
+        <phone>9876543217</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E009</emp_id>
+        <name>Lakshmi Narayanan</name>
+        <department>Software Engineering</department>
+        <designation>Principal Engineer</designation>
+        <salary>250000</salary>
+        <email>lakshmi@company.com</email>
+        <phone>9876543218</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E010</emp_id>
+        <name>Kavitha Raj</name>
+        <department>Design</department>
+        <designation>UI/UX Designer</designation>
+        <salary>65000</salary>
+        <email>kavitha@company.com</email>
+        <phone>9876543219</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E011</emp_id>
+        <name>Deepak Chandran</name>
+        <department>Software Engineering</department>
+        <designation>Software Engineer</designation>
+        <salary>55000</salary>
+        <email>deepak@company.com</email>
+        <phone>9876543220</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E012</emp_id>
+        <name>Shweta Iyer</name>
+        <department>Marketing</department>
+        <designation>Digital Marketer</designation>
+        <salary>70000</salary>
+        <email>shweta@company.com</email>
+        <phone>9876543221</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E013</emp_id>
+        <name>Mohammed Ali</name>
+        <department>Finance</department>
+        <designation>Accountant</designation>
+        <salary>60000</salary>
+        <email>mohammed@company.com</email>
+        <phone>9876543222</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E014</emp_id>
+        <name>Divya Menon</name>
+        <department>Software Engineering</department>
+        <designation>Full Stack Developer</designation>
+        <salary>135000</salary>
+        <email>divya@company.com</email>
+        <phone>9876543223</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E015</emp_id>
+        <name>Prabhu Krishnan</name>
+        <department>Operations</department>
+        <designation>Supply Chain Manager</designation>
+        <salary>105000</salary>
+        <email>prabhu@company.com</email>
+        <phone>9876543224</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E016</emp_id>
+        <name>Neha Verma</name>
+        <department>Design</department>
+        <designation>Graphic Designer</designation>
+        <salary>50000</salary>
+        <email>neha@company.com</email>
+        <phone>9876543225</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E017</emp_id>
+        <name>Harish Rao</name>
+        <department>Data Science</department>
+        <designation>ML Engineer</designation>
+        <salary>175000</salary>
+        <email>harish@company.com</email>
+        <phone>9876543226</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E018</emp_id>
+        <name>Smitha Nair</name>
+        <department>Human Resources</department>
+        <designation>Recruiter</designation>
+        <salary>55000</salary>
+        <email>smitha@company.com</email>
+        <phone>9876543227</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E019</emp_id>
+        <name>Gopalakrishnan</name>
+        <department>Software Engineering</department>
+        <designation>DevOps Engineer</designation>
+        <salary>140000</salary>
+        <email>gopal@company.com</email>
+        <phone>9876543228</phone>
+    </employee>
+    <employee status="active">
+        <emp_id>E020</emp_id>
+        <name>Uma Maheshwari</name>
+        <department>Marketing</department>
+        <designation>Content Writer</designation>
+        <salary>40000</salary>
+        <email>uma@company.com</email>
+        <phone>9876543229</phone>
+    </employee>
+</employees>

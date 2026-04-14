@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Information System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 40px auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        .salary {
+            font-weight: bold;
+        }
+        .emp-id {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .table-title {
+            text-align: center;
+            color: #333;
+            margin: 30px auto 15px auto;
+            padding: 10px;
+            max-width: 600px;
+            border-radius: 5px;
+        }
+        .title-high {
+            background-color: #c8e6c9;
+            border-left: 5px solid #4CAF50;
+        }
+        .title-low {
+            background-color: #ffcdd2;
+            border-left: 5px solid #f44336;
+        }
+        .table-high th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .table-high .salary {
+            color: #2E7D32;
+        }
+        .table-low th {
+            background-color: #f44336;
+            color: white;
+        }
+        .table-low .salary {
+            color: #c62828;
+        }
+        .summary {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .loading {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+        }
+        .error {
+            text-align: center;
+            color: #d32f2f;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Employee Information System</h1>
+    <p class="subtitle">Employee Details by Salary Range</p>
+
+    <div id="content">
+        <p class="loading">Loading employee data...</p>
+    </div>
+
+    <script>
+        async function loadEmployees() {
+            try {
+                // Load XML file
+                const xmlResponse = await fetch('employees.xml');
+                const xmlText = await xmlResponse.text();
+                const xmlParser = new DOMParser();
+                const xmlDoc = xmlParser.parseFromString(xmlText, 'text/xml');
+
+                // Check for XML parsing errors
+                const parseError = xmlDoc.querySelector('parsererror');
+                if (parseError) {
+                    throw new Error('Error parsing XML: ' + parseError.textContent);
+                }
+
+                // Get all employees and categorize by salary
+                const employees = xmlDoc.getElementsByTagName('employee');
+                const highEarners = [];      // >= 100000
+                const lowEarners = [];      // < 100000
+
+                for (let emp of employees) {
+                    const salary = parseInt(emp.getElementsByTagName('salary')[0].textContent);
+                    const empData = {
+                        emp_id: emp.getElementsByTagName('emp_id')[0].textContent,
+                        name: emp.getElementsByTagName('name')[0].textContent,
+                        department: emp.getElementsByTagName('department')[0].textContent,
+                        designation: emp.getElementsByTagName('designation')[0].textContent,
+                        salary: salary,
+                        email: emp.getElementsByTagName('email')[0].textContent,
+                        phone: emp.getElementsByTagName('phone')[0].textContent
+                    };
+
+                    if (salary >= 100000) {
+                        highEarners.push(empData);
+                    } else {
+                        lowEarners.push(empData);
+                    }
+                }
+
+                // Sort each category by salary (descending)
+                highEarners.sort((a, b) => b.salary - a.salary);
+                lowEarners.sort((a, b) => b.salary - a.salary);
+
+                let html = '';
+
+                // High Salary Table (>= 100000)
+                html += '<h2 class="table-title title-high">Employees Earning Above or Equal to Rs. 1,00,000 per Month</h2>';
+                html += generateTable(highEarners, 'table-high');
+
+                // Low Salary Table (< 100000)
+                html += '<h2 class="table-title title-low">Employees Earning Below Rs. 1,00,000 per Month</h2>';
+                html += generateTable(lowEarners, 'table-low');
+
+                // Summary
+                html += `
+                    <div class="summary">
+                        <h3>Summary</h3>
+                        <p><strong>Total Employees:</strong> ${employees.length}</p>
+                        <p><strong>Above or Equal to Rs. 1,00,000:</strong> ${highEarners.length} employees</p>
+                        <p><strong>Below Rs. 1,00,000:</strong> ${lowEarners.length} employees</p>
+                    </div>
+                `;
+
+                document.getElementById('content').innerHTML = html;
+
+            } catch (error) {
+                document.getElementById('content').innerHTML =
+                    '<p class="error">Error loading data: ' + error.message + '</p>' +
+                    '<p style="text-align:center;">Note: For this to work, you need to serve the files via a local web server.</p>' +
+                    '<p style="text-align:center;">Run: python -m http.server 8000</p>' +
+                    '<p style="text-align:center;">Then open: http://localhost:8000/employee_viewer.html</p>';
+            }
+        }
+
+        function generateTable(employees, tableClass) {
+            if (employees.length === 0) {
+                return '<p style="text-align:center;color:#666;">No employees in this category</p>';
+            }
+
+            let html = `
+                <table class="${tableClass}">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Salary (Rs.)</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            for (let emp of employees) {
+                html += `
+                    <tr>
+                        <td class="emp-id">${emp.emp_id}</td>
+                        <td>${emp.name}</td>
+                        <td>${emp.department}</td>
+                        <td>${emp.designation}</td>
+                        <td class="salary">${emp.salary.toLocaleString('en-IN')}</td>
+                        <td>${emp.email}</td>
+                        <td>${emp.phone}</td>
+                    </tr>
+                `;
+            }
+
+            html += '</tbody></table>';
+            return html;
+        }
+
+        loadEmployees();
+    </script>
+</body>
+</html>
